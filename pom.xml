@@ -32,6 +32,14 @@
         </repository>
     </repositories>
 
+    <distributionManagement>
+        <repository>
+            <id>mrcl-repository-releases</id>
+            <name>mrcl Repository</name>
+            <url>https://repo.mrcl.at/releases</url>
+        </repository>
+    </distributionManagement>
+
     <dependencyManagement>
         <dependencies>
             <dependency>
