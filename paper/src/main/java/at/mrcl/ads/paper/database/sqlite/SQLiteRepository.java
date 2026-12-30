@@ -9,6 +9,8 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import org.jspecify.annotations.NullMarked;
 
+import java.sql.Connection;
+
 @NullMarked
 public class SQLiteRepository implements Repository {
 
@@ -27,10 +29,9 @@ public class SQLiteRepository implements Repository {
 
     @Override
     public boolean insert(Ad ad) throws DatabaseException {
-        try {
-            final var statement = this.database
-                    .getConnection()
-                    .prepareStatement("INSERT INTO ads (id, publisher, state, content, created, inserted, edited) VALUES (?,?,?,?,?,?,?)");
+        try (final var statement = getConnection().prepareStatement(
+                "INSERT INTO ads (id, publisher, state, content, created, inserted, edited) VALUES (?,?,?,?,?,?,?)"
+        )) {
             statement.setString(1, ad.getId().toString());
             statement.setString(2, ad.getPublisher().toString());
             statement.setString(3, ad.getState().name());
@@ -46,14 +47,18 @@ public class SQLiteRepository implements Repository {
 
     @Override
     public boolean delete(Ad ad) throws DatabaseException {
-        try {
-            final var statement = this.database
-                    .getConnection()
-                    .prepareStatement("DELETE FROM ads WHERE id = ?");
+        try (final var statement = getConnection().prepareStatement(
+                "DELETE FROM ads WHERE id = ?"
+        )) {
             statement.setString(1, ad.getId().toString());
             return statement.executeUpdate() > 0;
         } catch (Exception exception) {
             throw new DatabaseException(exception);
         }
+    }
+
+    private Connection getConnection() {
+        if (this.database.getConnection() == null) throw new NullPointerException("Database connection is null");
+        return this.database.getConnection();
     }
 }
