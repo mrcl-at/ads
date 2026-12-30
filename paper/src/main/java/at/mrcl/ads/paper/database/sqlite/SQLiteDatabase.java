@@ -2,7 +2,7 @@ package at.mrcl.ads.paper.database.sqlite;
 
 import at.mrcl.ads.paper.AdsPlugin;
 import at.mrcl.ads.api.database.DatabaseException;
-import at.mrcl.ads.paper.database.Repository;
+import at.mrcl.ads.api.database.Repository;
 import at.mrcl.ads.paper.database.SqlDatabase;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;

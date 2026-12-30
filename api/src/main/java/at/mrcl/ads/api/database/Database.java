@@ -1,6 +1,5 @@
-package at.mrcl.ads.paper.database;
+package at.mrcl.ads.api.database;
 
-import at.mrcl.ads.api.database.DatabaseException;
 import org.jspecify.annotations.NullMarked;
 
 @NullMarked

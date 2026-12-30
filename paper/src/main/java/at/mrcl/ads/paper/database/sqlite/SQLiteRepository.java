@@ -1,9 +1,9 @@
 package at.mrcl.ads.paper.database.sqlite;
 
 import at.mrcl.ads.api.Ad;
-import at.mrcl.ads.paper.database.Database;
+import at.mrcl.ads.api.database.Database;
 import at.mrcl.ads.api.database.DatabaseException;
-import at.mrcl.ads.paper.database.Repository;
+import at.mrcl.ads.api.database.Repository;
 import at.mrcl.ads.paper.database.SqlDatabase;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

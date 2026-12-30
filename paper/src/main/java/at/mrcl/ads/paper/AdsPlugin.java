@@ -1,10 +1,11 @@
 package at.mrcl.ads.paper;
 
 import at.mrcl.ads.api.AdsAPI;
-import at.mrcl.ads.paper.database.Database;
+import at.mrcl.ads.api.database.Database;
 import at.mrcl.ads.api.database.DatabaseException;
 import at.mrcl.ads.paper.database.sqlite.SQLiteDatabase;
 import lombok.Getter;
+import lombok.Setter;
 import org.bstats.bukkit.Metrics;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -13,7 +14,8 @@ public class AdsPlugin extends JavaPlugin {
     private static final int B_STATS_ID = 32775;
 
     @Getter private PluginConfig config;
-    @Getter private Database database;
+    @Getter @Setter
+    private Database database;
 
     @Override
     public void onEnable() {
