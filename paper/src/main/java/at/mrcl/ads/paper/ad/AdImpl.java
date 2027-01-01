@@ -136,9 +136,7 @@ public class AdImpl implements Ad {
     @Override
     public String parseContent() {
         final var stringBuilder = new StringBuilder();
-        for (int i = 0; i < this.content.size(); i++) {
-            final var line = this.content.get(i);
-
+        for (final String line : this.content) {
             if (line == null) continue;
 
             if (!stringBuilder.isEmpty()) stringBuilder.append("\n");
