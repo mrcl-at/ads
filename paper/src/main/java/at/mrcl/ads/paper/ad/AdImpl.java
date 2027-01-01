@@ -77,6 +77,11 @@ public class AdImpl implements Ad {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 final var plugin = AdsPlugin.getPlugin(AdsPlugin.class);
+                if (plugin.getDatabase() == null) {
+                    plugin.getSLF4JLogger().warn("Database is null, cannot save ad {}", id);
+                    return false;
+                }
+
                 plugin.getSLF4JLogger().info("Saving ad {}", id);
                 final var result = plugin.getDatabase()
                         .getRepository()
@@ -98,6 +103,11 @@ public class AdImpl implements Ad {
         return CompletableFuture.supplyAsync(() -> {
             try {
                 final var plugin = AdsPlugin.getPlugin(AdsPlugin.class);
+                if (plugin.getDatabase() == null) {
+                    plugin.getSLF4JLogger().warn("Database is null, cannot delete ad {}", id);
+                    return false;
+                }
+
                 plugin.getSLF4JLogger().info("Deleting ad {}", id);
                 final var result = plugin.getDatabase()
                         .getRepository()
