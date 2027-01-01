@@ -115,14 +115,16 @@ public class AdImpl implements Ad {
     }
 
     @Override
-    public void broadcast() {
+    public CompletableFuture<Void> broadcast() {
         if (this.content == null) throw new NullPointerException("Content cannot be null");
         if (this.content.isEmpty()) throw new IllegalArgumentException("Content cannot be empty");
         final var message = MiniMessage.miniMessage().deserialize(parseContent());
         Bukkit.broadcast(message);
+        return CompletableFuture.completedFuture(null);
     }
 
-    private String parseContent() {
+    @Override
+    public String parseContent() {
         final var stringBuilder = new StringBuilder();
         for (int i = 0; i < this.content.size(); i++) {
             final var line = this.content.get(i);

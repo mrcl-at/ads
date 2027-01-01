@@ -15,6 +15,7 @@ public interface Ad {
 
     State getState();
     List<String> getContent();
+    String parseContent();
 
     OffsetDateTime getInserted();
     OffsetDateTime getCreated();
@@ -23,7 +24,7 @@ public interface Ad {
     CompletableFuture<Boolean> save();
     CompletableFuture<Boolean> delete();
 
-    void broadcast();
+    CompletableFuture<Void> broadcast();
 
     @NullMarked
     interface Builder {
