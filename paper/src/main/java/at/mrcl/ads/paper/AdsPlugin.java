@@ -7,7 +7,10 @@ import at.mrcl.ads.paper.database.sqlite.SQLiteDatabase;
 import lombok.Getter;
 import lombok.Setter;
 import org.bstats.bukkit.Metrics;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.java.JavaPlugin;
+
+import java.util.concurrent.TimeUnit;
 
 public class AdsPlugin extends JavaPlugin {
 
@@ -24,6 +27,9 @@ public class AdsPlugin extends JavaPlugin {
 
             this.config = PluginConfig.read();
             this.database = initAndGetDatabase();
+
+            final var interval = this.config.intervalInMinutes();
+            Bukkit.getAsyncScheduler().runAtFixedRate(this, new AdScheduler(this), interval, interval, TimeUnit.MINUTES);
 
             new Metrics(this, B_STATS_ID);
         } catch (Exception exception) {

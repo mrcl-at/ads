@@ -13,6 +13,8 @@ import java.nio.file.Files;
 public record PluginConfig(
         @SerializedName("queue_type") QueueType queueType,
         String timeline,
+        @SerializedName("interval_in_minutes")
+        int intervalInMinutes,
         @SerializedName("max_lines") int maxLines,
         DatabaseConfig database
 ) {
@@ -27,6 +29,7 @@ public record PluginConfig(
         return new PluginConfig(
                 QueueType.LIFO,
                 "0-24",
+                5,
                 3,
                 new DatabaseConfig(DatabaseType.SQLITE, null)
         ).save();
